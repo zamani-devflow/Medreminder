@@ -8,4 +8,3 @@ Browserbasierte Webanwendung zur sicheren Erinnerung und digitalen Dokumentation
 - PostgreSQL (Datenbank)
 - REST API
 - CSV-Export
-111
