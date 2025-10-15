@@ -30,7 +30,7 @@ services:
 
   backend:
     build:
-      context: ./backend
+      context: ./backend/medreminder-backend
     container_name: medreminder-backend
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/medreminder
