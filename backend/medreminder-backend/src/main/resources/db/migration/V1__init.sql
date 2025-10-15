@@ -1,9 +1,9 @@
-CREATE TABLE medication (
+CREATE TABLE medikament (
   id SERIAL PRIMARY KEY,
-  name VARCHAR(255) NOT NULL,
-  dosage VARCHAR(100),
-  intake_time TIMESTAMP,
-  taken BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMP DEFAULT now(),
-  updated_at TIMESTAMP
+  medikament_name VARCHAR(255) NOT NULL,
+  dosierung VARCHAR(100) NOT NULL,
+  einnahmezeit TIMESTAMP NOT NULL,
+  eingenommen BOOLEAN DEFAULT FALSE,
+  erstellt_am TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  aktualisiert_am TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
