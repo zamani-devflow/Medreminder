@@ -1,5 +1,5 @@
 CREATE TABLE medikament (
-  id SERIAL PRIMARY KEY,
+  id BIGSERIAL PRIMARY KEY,
   medikament_name VARCHAR(255) NOT NULL,
   dosierung VARCHAR(100) NOT NULL,
   einnahmezeit TIMESTAMP NOT NULL,
