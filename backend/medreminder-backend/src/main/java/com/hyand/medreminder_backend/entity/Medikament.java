@@ -1,5 +1,6 @@
 package com.hyand.medreminder_backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -17,7 +18,8 @@ public class Medikament {
     @Column(name = "dosierung")
     private String dosierung;
 
-    @Column(name = "einnahmezeit")
+    @Column(name = "einnahmezeit", nullable = false)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime einnahmezeit;
 
     @Column(name = "eingenommen")
@@ -28,6 +30,18 @@ public class Medikament {
 
     @Column(name = "aktualisiert_am")
     private LocalDateTime aktualisiertAm;
+
+    // Automatische Zeitstempel setzen
+    @PrePersist
+    protected void onCreate() {
+        this.erstelltAm = LocalDateTime.now();
+        this.aktualisiertAm = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.aktualisiertAm = LocalDateTime.now();
+    }
 
     // Getter und Setter
 
