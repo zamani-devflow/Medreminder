@@ -4,6 +4,16 @@
 // components according to the Material 3 design spec.
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
+// Eigene Farbvariablen für benutzerdefinierte Styles
+$primary-color: #1976d2;     // Blau für Header und Buttons
+$accent-color: #4caf50;      // Grün für Bestätigungen
+$background-color: #f5f5f5;  // Heller Hintergrund
+$text-color: #333333;        // Dunkler Text
+$error-color: #d32f2f;       // Rot für Fehler
+$warning-color: #fbc02d;     // Gelb für Hinweise
+
+
+
 @use '@angular/material' as mat;
 
 html {
