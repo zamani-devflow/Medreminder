@@ -1,0 +1,13 @@
+PS C:\Users\mohammad.zamani\Desktop\Dokumentation_IHK\medreminder> docker ps
+>>
+CONTAINER ID   IMAGE                 COMMAND                  CREATED        STATUS                    PORTS                                         NAMES
+e9d2c4fe50aa   medreminder-backend   "java -jar app.jar"      43 hours ago   Up 51 minutes             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   medreminder-backend
+16fd40bfab95   dpage/pgadmin4        "/entrypoint.sh"         43 hours ago   Up 51 minutes             0.0.0.0:8081->80/tcp, [::]:8081->80/tcp       medreminder-pgadmin
+cc6161ab49a3   postgres:15           "docker-entrypoint.s…"   43 hours ago   Up 51 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   medreminder-postgres
+PS C:\Users\mohammad.zamani\Desktop\Dokumentation_IHK\medreminder> docker exec -i medreminder-postgres psql -U med_user -d medreminder -c "SELECT id, medikament_name, dosierung, einnahmezeit FROM medikament ORDER BY id;"
+>>
+ id | medikament_name | dosierung | einnahmezeit
+----+-----------------+-----------+--------------
+(0 rows)
+
+PS C:\Users\mohammad.zamani\Desktop\Dokumentation_IHK\medreminder>
