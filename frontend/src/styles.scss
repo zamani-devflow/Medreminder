@@ -1,27 +1,23 @@
-// Eigene Farbvariablen für benutzerdefinierte Styles
-$primary-color: #1976d2;     // Blau für Header und Buttons
-$accent-color: #4caf50;      // Grün für Bestätigungen
-$background-color: #f5f5f5;  // Heller Hintergrund
-$text-color: #333333;        // Dunkler Text
-$error-color: #d32f2f;       // Rot für Fehler
-$warning-color: #fbc02d;     // Gelb für Hinweise
-
-// Angular Material Theming
 @use '@angular/material' as mat;
-@use '@angular/material/theming' as m3;
+
+// Eigene Farbvariablen
+$primary-color: #1976d2;
+$accent-color: #4caf50;
+$background-color: #f5f5f5;
+$text-color: #333333;
+$error-color: #d32f2f;
+$warning-color: #fbc02d;
 
 // Material 3 Theme-Konfiguration
-$my-theme: m3.define-theme((
+$my-theme: mat.define-theme((
   color: (
     primary: mat.$azure-palette,
     tertiary: mat.$blue-palette,
-  ),
-  typography: m3.define-typography-config(),
-  density: 0,
+  )
 ));
 
 // Theme aktivieren
-@include m3.all-component-themes($my-theme);
+@include mat.all-component-themes($my-theme);
 
 // Globale Styles
 html, body {
@@ -34,5 +30,4 @@ html, body {
   font-size: var(--mat-sys-body-medium-size);
   font-weight: var(--mat-sys-body-medium-weight);
   line-height: var(--mat-sys-body-medium-line-height);
-
 }
