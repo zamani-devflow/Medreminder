@@ -1,20 +1,31 @@
 import { Component } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MedikamentSpeicherService, Medikament } from '../../services/medikament-speicher';
 
 @Component({
   selector: 'app-medikamenten-liste',
   standalone: true,
-  imports: [MatCardModule,CommonModule],
+  imports: [CommonModule, MatCardModule, MatIconModule, MatButtonModule],
   templateUrl: './medikamenten-liste.html',
-  styleUrl: './medikamenten-liste.scss'
+  styleUrls: ['./medikamenten-liste.scss']
 })
-export class MedikamentenListe {
-  medikamente = [
-  { name: 'Aspirin', dosierung: '100mg', uhrzeit: '08:00' },
-  { name: 'Metformin', dosierung: '500mg', uhrzeit: '12:00' },
-  { name: 'Lisinopril', dosierung: '10mg', uhrzeit: '18:00' }
-];
+export class MedikamentenListeComponent {
+  medikamente: Medikament[] = [];
 
+  constructor(private readonly speicher: MedikamentSpeicherService) {
+    this.speicher.medikamente$.subscribe(liste => {
+      this.medikamente = liste;
+    });
+  }
 
+  entfernen(index: number): void {
+    this.speicher.entfernen(index);
+  }
+
+  leeren(): void {
+    this.speicher.leeren();
+  }
 }

@@ -1,0 +1,55 @@
+<h2>Neues Medikament hinzufügen</h2>
+
+<mat-form-field appearance="outline">
+  <mat-label>Name</mat-label>
+  <input matInput [(ngModel)]="name" placeholder="Name" />
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+  <mat-label>Dosierung</mat-label>
+  <input matInput [(ngModel)]="dosierung" placeholder="Dosierung" />
+</mat-form-field>
+
+<!-- ✅ Mehrere Uhrzeiten -->
+<div *ngFor="let zeit of uhrzeiten; let i = index">
+  <mat-form-field appearance="outline">
+    <mat-label>Uhrzeit {{ i + 1 }}</mat-label>
+    <input matInput type="time" [(ngModel)]="uhrzeiten[i]" />
+  </mat-form-field>
+  <button mat-button color="warn" (click)="uhrzeitEntfernen(i)">Entfernen</button>
+</div>
+
+<button mat-button color="accent" (click)="uhrzeitHinzufuegen()">+ Uhrzeit hinzufügen</button>
+
+<!-- ✅ Häufigkeit -->
+<mat-form-field appearance="outline">
+  <mat-label>Häufigkeit</mat-label>
+  <mat-select [(ngModel)]="haeufigkeit">
+    <mat-option value="taeglich">Täglich</mat-option>
+    <mat-option value="alle2tage">Alle 2 Tage</mat-option>
+    <mat-option value="2xmonatlich">Zweimal pro Monat</mat-option>
+    <mat-option value="beiBedarf">Nur bei Bedarf</mat-option>
+  </mat-select>
+</mat-form-field>
+
+<!-- ✅ Start-/Enddatum -->
+<mat-form-field appearance="outline">
+  <mat-label>Startdatum</mat-label>
+  <input matInput type="date" [(ngModel)]="startdatum" />
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+  <mat-label>Enddatum</mat-label>
+  <input matInput type="date" [(ngModel)]="enddatum" />
+</mat-form-field>
+
+<!-- ✅ Notizen -->
+<mat-form-field appearance="outline">
+  <mat-label>Notizen</mat-label>
+  <textarea matInput [(ngModel)]="notizen" placeholder="z. B. nach dem Essen"></textarea>
+</mat-form-field>
+
+<!-- ✅ Speichern -->
+<button mat-raised-button color="primary" (click)="medikamentSpeichern()">
+  Speichern
+</button>

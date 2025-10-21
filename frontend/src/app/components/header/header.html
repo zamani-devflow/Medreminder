@@ -1,15 +1,10 @@
 <mat-toolbar color="primary" class="header-toolbar">
-  <mat-icon class="logo-icon">medication</mat-icon>
-  <span class="app-title">MedReminder</span>
-  <span class="spacer"></span>
-  <button mat-icon-button aria-label="Startseite">
-    <mat-icon>home</mat-icon>
-  </button>
-  <button mat-icon-button aria-label="Medikamente">
-    <mat-icon>pill</mat-icon>
-  </button>
-  <button mat-icon-button aria-label="Protokoll">
-    <mat-icon>description</mat-icon>
-  </button>
-</mat-toolbar>
+  <span class="logo">💊 MedReminder</span>
 
+  <span class="spacer"></span>
+
+  <button mat-button routerLink="/">Start</button>
+  <button mat-button routerLink="/medikament-hinzufuegen">Medikament hinzufügen</button>
+  <button mat-button routerLink="/medikamente">Medikamente</button>
+  <button mat-button routerLink="/impressum">Impressum</button>
+</mat-toolbar>

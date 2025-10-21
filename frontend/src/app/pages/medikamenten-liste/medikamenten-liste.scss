@@ -1,12 +1,8 @@
-.liste-container {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  color: var(--mat-sys-on-surface);
+.medikament-card {
+  margin-bottom: 1rem;
 }
 
-.medikamenten-karte {
-  background-color: var(--mat-sys-surface-container);
-  color: var(--mat-sys-on-surface);
+mat-card {
+  background-color: #f5f5f5;
+  border-radius: 8px;
 }

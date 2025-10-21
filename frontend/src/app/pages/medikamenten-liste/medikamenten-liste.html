@@ -1,10 +1,27 @@
-<div class="liste-container">
-  <h2>Meine Medikamente</h2>
-  <mat-card *ngFor="let med of medikamente" class="medikamenten-karte">
-    <mat-card-title>{{ med.name }}</mat-card-title>
+<h2>Gespeicherte Medikamente</h2>
+
+<div *ngIf="medikamente.length === 0">
+  <p>Keine Medikamente gespeichert.</p>
+</div>
+
+<div *ngFor="let medi of medikamente; let i = index">
+  <mat-card class="medikament-card">
+    <mat-card-title>{{ medi.name }}</mat-card-title>
     <mat-card-content>
-      <p>Dosierung: {{ med.dosierung }}</p>
-      <p>Uhrzeit: {{ med.uhrzeit }}</p>
+      <p><strong>Dosierung:</strong> {{ medi.dosierung }}</p>
+      <p><strong>Uhrzeiten:</strong> {{ medi.uhrzeiten.join(', ') }}</p>
+      <p><strong>Häufigkeit:</strong> {{ medi.haeufigkeit }}</p>
+      <p><strong>Zeitraum:</strong> {{ medi.startdatum }} – {{ medi.enddatum }}</p>
+      <p><strong>Notizen:</strong> {{ medi.notizen }}</p>
     </mat-card-content>
+    <mat-card-actions>
+      <button mat-icon-button color="warn" (click)="entfernen(i)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </mat-card-actions>
   </mat-card>
 </div>
+
+<button mat-raised-button color="primary" (click)="leeren()" *ngIf="medikamente.length > 0">
+  Alle löschen
+</button>

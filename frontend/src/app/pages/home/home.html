@@ -1,0 +1,16 @@
+<div class="home-container">
+  <h1>Willkommen bei MedReminder</h1>
+  <p>Diese App hilft Ihnen, Ihre Medikamente zuverlässig und einfach zu verwalten.</p>
+
+  <button 
+    mat-raised-button 
+    color="primary" 
+    [disabled]="!medikamentenVorhanden" 
+    routerLink="/medikamente">
+    Medikamente anzeigen
+  </button>
+
+  <p *ngIf="!medikamentenVorhanden" class="hinweis">
+    Bitte fügen Sie zuerst ein Medikament hinzu.
+  </p>
+</div>
