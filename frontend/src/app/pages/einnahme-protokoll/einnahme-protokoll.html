@@ -1,0 +1,16 @@
+<h2>Einnahmeprotokoll</h2>
+
+<div *ngIf="medikamente.length === 0">
+  <p>Keine Einträge vorhanden.</p>
+</div>
+
+<div *ngFor="let medi of medikamente">
+  <p>
+    <strong>{{ medi.name }}</strong> – {{ medi.dosierung }}  
+    <br>
+    Uhrzeiten: {{ medi.uhrzeiten.join(', ') }}  
+    <br>
+    Zeitraum: {{ medi.startdatum }} bis {{ medi.enddatum }}
+  </p>
+  <hr>
+</div>

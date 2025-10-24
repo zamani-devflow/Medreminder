@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Header } from './header';
+import { EinnahmeProtokoll } from './einnahme-protokoll';
 
-describe('Header', () => {
-  let component: Header;
-  let fixture: ComponentFixture<Header>;
+describe('EinnahmeProtokoll', () => {
+  let component: EinnahmeProtokoll;
+  let fixture: ComponentFixture<EinnahmeProtokoll>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Header]
+      imports: [EinnahmeProtokoll]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Header);
+    fixture = TestBed.createComponent(EinnahmeProtokoll);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

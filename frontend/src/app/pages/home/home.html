@@ -13,4 +13,17 @@
   <p *ngIf="!medikamentenVorhanden" class="hinweis">
     Bitte fügen Sie zuerst ein Medikament hinzu.
   </p>
+
+  <!-- ✅ Vorschau der Medikamente -->
+  <div *ngIf="medikamentenVorhanden" class="medikament-vorschau">
+    <h3>Ihre gespeicherten Medikamente:</h3>
+    <mat-card *ngFor="let medi of medikamente" class="medikament-card">
+      <mat-card-title>{{ medi.name }}</mat-card-title>
+      <mat-card-content>
+        <p><strong>Dosierung:</strong> {{ medi.dosierung }}</p>
+        <p><strong>Uhrzeiten:</strong> {{ medi.uhrzeiten.join(', ') }}</p>
+        <p><strong>Zeitraum:</strong> {{ medi.startdatum }} – {{ medi.enddatum }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
 </div>

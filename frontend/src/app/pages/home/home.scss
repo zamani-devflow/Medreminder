@@ -1,11 +1,43 @@
 .home-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  font-family: 'Roboto', sans-serif;
   text-align: center;
-  margin-top: 4rem;
-  padding: 1rem;
-  color: var(--mat-sys-on-surface);
+
+  @media (max-width: 768px) {
+    margin: 20px;
+    padding: 16px;
+  }
 }
-.hinweis {
-  margin-top: 1rem;
-  color: #d32f2f; // Rot für Warnung
+
+h1 {
+  font-size: 2rem;
+  color: #1976d2; // Medizinblau
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    font-size: 1.6rem;
+  }
+}
+
+p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+button[mat-raised-button] {
+  margin-top: 16px;
   font-weight: 500;
+  padding: 8px 24px;
+}
+
+.hinweis {
+  color: #d32f2f; // Fehlerrot
+  font-weight: 500;
+  margin-top: 12px;
 }

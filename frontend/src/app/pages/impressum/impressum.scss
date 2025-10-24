@@ -1,9 +1,62 @@
-h2, h3 {
-  margin-top: 1rem;
-  color: #2c3e50;
+:host {
+  display: block;
+  padding: 24px;
+  background-color: #f5f5f5;
+  font-family: 'Roboto', sans-serif;
+}
+
+.impressum-card {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+  font-size: 1.6rem;
+  color: #1976d2; // Medizinblau
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  color: #4caf50; // Vitalgrün
+  margin-top: 24px;
+  margin-bottom: 12px;
 }
 
 p {
-  margin-bottom: 0.5rem;
   font-size: 1rem;
+  color: #333;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+strong {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  :host {
+    padding: 16px;
+  }
+
+  .impressum-card {
+    margin: 20px;
+    padding: 16px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
 }
