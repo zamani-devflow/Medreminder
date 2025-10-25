@@ -23,6 +23,15 @@ h1 {
     font-size: 1.6rem;
   }
 }
+.uhr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  color: #1976d2;
+  margin-bottom: 16px;
+}
+
 
 p {
   font-size: 1rem;
@@ -40,4 +49,9 @@ button[mat-raised-button] {
   color: #d32f2f; // Fehlerrot
   font-weight: 500;
   margin-top: 12px;
+}
+.button-gruppe {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }

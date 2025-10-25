@@ -1,24 +1,36 @@
 <div class="home-container">
-  <h1>Willkommen bei MedReminder</h1>
+  <h1>
+    <mat-icon>medical_services</mat-icon> Willkommen bei MedReminder
+  </h1>
+
+  <div class="uhr">
+    <mat-icon>schedule</mat-icon> {{ aktuelleUhrzeit }}
+  </div>
+
   <p>Diese App hilft Ihnen, Ihre Medikamente zuverlässig und einfach zu verwalten.</p>
 
-  <button 
-    mat-raised-button 
-    color="primary" 
-    [disabled]="!medikamentenVorhanden" 
-    routerLink="/medikamente">
-    Medikamente anzeigen
-  </button>
+  <!-- 🔘 Navigation -->
+  <div class="button-gruppe">
+    <button mat-raised-button color="primary" routerLink="/medikamente">
+      <mat-icon>list</mat-icon> Medikamente anzeigen
+    </button>
+
+    <button mat-raised-button color="accent" routerLink="/medikamenten-liste">
+      <mat-icon>notifications</mat-icon> Erinnerungssystem starten
+    </button>
+  </div>
 
   <p *ngIf="!medikamentenVorhanden" class="hinweis">
     Bitte fügen Sie zuerst ein Medikament hinzu.
   </p>
 
-  <!-- ✅ Vorschau der Medikamente -->
+  <!-- Vorschau der Medikamente -->
   <div *ngIf="medikamentenVorhanden" class="medikament-vorschau">
     <h3>Ihre gespeicherten Medikamente:</h3>
     <mat-card *ngFor="let medi of medikamente" class="medikament-card">
-      <mat-card-title>{{ medi.name }}</mat-card-title>
+      <mat-card-title>
+        <mat-icon>medication</mat-icon> {{ medi.name }}
+      </mat-card-title>
       <mat-card-content>
         <p><strong>Dosierung:</strong> {{ medi.dosierung }}</p>
         <p><strong>Uhrzeiten:</strong> {{ medi.uhrzeiten.join(', ') }}</p>

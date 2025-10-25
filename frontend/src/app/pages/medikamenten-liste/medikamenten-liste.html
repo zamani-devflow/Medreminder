@@ -1,27 +1,36 @@
 <h2>Gespeicherte Medikamente</h2>
 
+<!-- Leerer Zustand -->
 <div *ngIf="medikamente.length === 0">
   <p>Keine Medikamente gespeichert.</p>
 </div>
 
-<div *ngFor="let medi of medikamente; let i = index">
-  <mat-card class="medikament-card">
-    <mat-card-title>{{ medi.name }}</mat-card-title>
-    <mat-card-content>
-      <p><strong>Dosierung:</strong> {{ medi.dosierung }}</p>
-      <p><strong>Uhrzeiten:</strong> {{ medi.uhrzeiten.join(', ') }}</p>
-      <p><strong>Häufigkeit:</strong> {{ medi.haeufigkeit }}</p>
-      <p><strong>Zeitraum:</strong> {{ medi.startdatum }} – {{ medi.enddatum }}</p>
-      <p><strong>Notizen:</strong> {{ medi.notizen }}</p>
-    </mat-card-content>
-    <mat-card-actions>
-      <button mat-icon-button color="warn" (click)="entfernen(i)">
-        <mat-icon>delete</mat-icon>
-      </button>
-    </mat-card-actions>
-  </mat-card>
-</div>
+<!-- Medikamentenliste -->
+<ul class="medikamenten-liste" *ngIf="medikamente.length > 0">
+  <li *ngFor="let medi of medikamente; let i = index">
+    <mat-card class="medikament-card">
+      <mat-card-title>
+        <mat-icon>medication</mat-icon> {{ medi.name }}
+      </mat-card-title>
+      <mat-card-content>
+        <p><strong>Dosierung:</strong> {{ medi.dosierung }}</p>
+        <p><strong>Uhrzeiten:</strong> {{ medi.uhrzeiten.join(', ') }}</p>
+        <p><strong>Häufigkeit:</strong> {{ medi.haeufigkeit }}</p>
+        <p><strong>Zeitraum:</strong> {{ medi.startdatum }} – {{ medi.enddatum }}</p>
+        <p><strong>Notizen:</strong> {{ medi.notizen }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-icon-button color="warn" (click)="entfernen(i)" aria-label="Medikament löschen">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </li>
 
-<button mat-raised-button color="primary" (click)="leeren()" *ngIf="medikamente.length > 0">
-  Alle löschen
-</button>
+  <!-- Zentrierter Button -->
+  <li class="loeschen-button">
+    <button mat-raised-button color="primary" (click)="leeren()">
+      Alle löschen
+    </button>
+  </li>
+</ul>

@@ -1,12 +1,15 @@
+
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/header/header';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,HeaderComponent],
+  standalone: true,
+  imports: [RouterOutlet, HeaderComponent,CommonModule],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss'] // ✅ Plural!
 })
 export class App {
   protected readonly title = signal('frontend');
