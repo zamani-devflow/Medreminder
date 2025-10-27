@@ -33,7 +33,9 @@ html {
 // Globale Styles
 html, body {
   height: 100%;
-  margin: 0;
+  margin: 10px;
+  padding: 40px;
+  border-radius: 50px;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   color-scheme: light;
   background-color: var(--mat-sys-surface);
@@ -45,6 +47,7 @@ html, body {
 
 /* Utility / Component styles */
 .app-card {
+
   border-radius: $card-radius;
   background: $background-color;
   color: $text-color;

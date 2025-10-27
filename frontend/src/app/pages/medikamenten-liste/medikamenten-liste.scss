@@ -1,16 +1,25 @@
 @use '../../../styles.scss' as *; // ✅ relativer Pfad von /pages/medikamenten-liste
-
+.container{
+  max-width: 1345px;
+  background-color: rgb(175, 241, 252);
+  padding:20px;
+  border-radius: 12px;
+  margin-top: 10px;
+  margin-left:400px;
+}
 .medikamenten-liste {
   list-style: none;
+  max-width: 1380px;
   padding: 0;
   margin: 0;
 }
 
 .medikament-card {
+  max-width: 1380px;
   margin-bottom: 16px;
   padding: 16px;
   border-radius: $card-radius;
-  background-color: white;
+  background-color: rgb(175, 241, 252);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 
   // Responsive Anpassung

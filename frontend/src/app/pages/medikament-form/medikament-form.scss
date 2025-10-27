@@ -1,7 +1,11 @@
 :host {
+  max-width: 1335px;
+  margin-left: 400px;
+  margin-top: 10px;
+  border-radius: 12px;
   display: block;
   padding: 24px;
-  background-color: #f5f5f5;
+  background-color: rgb(175, 241, 252);
   font-family: 'Roboto', sans-serif;
 }
 
@@ -9,7 +13,7 @@
   max-width: 700px;
   margin: 0 auto;
   padding: 24px;
-  background-color: white;
+  background-color: rgb(255, 255, 255);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
@@ -33,6 +37,7 @@ button[mat-raised-button] {
 
 button[mat-button].warn {
   margin-left: 8px;
+  margin-top:10px ;
 }
 
 textarea {

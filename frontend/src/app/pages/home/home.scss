@@ -1,10 +1,22 @@
+@use '@angular/material' as mat;
+
+// Farbvariablen
+$primary-color: #1976d2;
+$accent-color: #4caf50;
+$background-color: #f0f4f8;
+$text-color: #333333;
+$error-color: #d32f2f;
+$success-color: #2e7d32;
+$card-radius: 42px;
+
+// Container für die Startseite
 .home-container {
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 24px;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 1200px;
+  margin: 10px auto;
+  padding: 94px;
+  background-color: rgb(175, 241, 252);
+  border-radius: $card-radius;
+  box-shadow: 1 9px 8px rgba(0, 0, 0, 0.05);
   font-family: 'Roboto', sans-serif;
   text-align: center;
 
@@ -14,44 +26,108 @@
   }
 }
 
+// Titel mit Icon
 h1 {
   font-size: 2rem;
-  color: #1976d2; // Medizinblau
+  color: $primary-color;
   margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
   @media (max-width: 768px) {
     font-size: 1.6rem;
   }
 }
+
+// Uhrzeit-Anzeige
 .uhr {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  font-size: 1.2rem;
-  color: #1976d2;
-  margin-bottom: 16px;
+  font-size: 2.2rem;
+  color: $primary-color;
+  margin-bottom: 26px;
 }
 
-
+// Textabsätze
 p {
   font-size: 1rem;
-  color: #333;
+  color: $text-color;
   margin-bottom: 16px;
 }
 
-button[mat-raised-button] {
-  margin-top: 16px;
-  font-weight: 500;
-  padding: 8px 24px;
-}
-
-.hinweis {
-  color: #d32f2f; // Fehlerrot
-  font-weight: 500;
-  margin-top: 12px;
-}
+// Button-Gruppe
 .button-gruppe {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
+
+  button {
+    font-weight: 500;
+    padding: 8px 24px;
+    min-width: 180px;
+  }
 }
+
+// Hinweistext
+.hinweis {
+  color: $error-color;
+  font-weight: 500;
+  margin-top: 40px;
+}
+
+// Medikament-Vorschau
+.medikament-vorschau {
+  margin-top: 32px;
+
+  mat-card {
+    margin-bottom: 16px;
+    border-radius: $card-radius;
+    background-color: $background-color;
+    color: $text-color;
+  }
+
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: $primary-color;
+  }
+}
+
+// Nutzer-Nachricht (z. B. nach Alarm)
+.nutzer-nachricht {
+  margin-top: 40px;
+  padding: 12px;
+  background-color: #e8f5e9;
+  border-left: 6px solid $accent-color;
+  font-size: 1.1em;
+  color: $success-color;
+  border-radius: 4px;
+}
+.bild-hospital {
+  display: flex;
+  justify-content: center;
+  align-items:flex-start;
+  margin: 32px auto;
+  padding: 100px;
+  background-color: rgb(175, 241, 252);
+// medizinischer Hintergrund
+  border-radius: 16px;
+  box-shadow: 0 12px 8px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+}
+.hospital {
+  max-width: 400px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+

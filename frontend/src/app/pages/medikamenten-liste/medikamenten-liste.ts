@@ -65,10 +65,10 @@ export class MedikamentenListeComponent implements OnInit {
     });
 
     // 🧪 Manueller Test nach 5 Sekunden
-    setTimeout(() => {
-      console.log('🧪 Manueller Test wird ausgeführt');
-      this.onMedikamentGespeichert();
-    }, 5000);
+    //setTimeout(() => {
+      //console.log('🧪 Manueller Test wird ausgeführt');
+      //this.onMedikamentGespeichert();
+   // }, 5000);
   }
 
   entfernen(index: number): void {

@@ -3,9 +3,22 @@
 
   <span class="spacer"></span>
 
-  <button mat-button routerLink="/">Start</button>
-  <button mat-button routerLink="/medikament-hinzufuegen">Medikament hinzufügen</button>
-  <button mat-button routerLink="/medikamente">Medikamente</button>
-  <button mat-button routerLink="/impressum">Impressum</button>
-</mat-toolbar>
 
+  <nav class="nav-links">
+    <button mat-button routerLink="/">Start</button>
+    <button mat-button routerLink="/medikament-hinzufuegen">Medikament hinzufügen</button>
+    <button mat-button routerLink="/medikamente">Medikamente</button>
+    <button mat-button routerLink="/impressum">Impressum</button>
+  </nav>
+
+  <!-- Mobile-Menü -->
+  <button mat-icon-button [matMenuTriggerFor]="menu" class="burger-menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item routerLink="/">Start</button>
+    <button mat-menu-item routerLink="/medikament-hinzufuegen">Medikament hinzufügen</button>
+    <button mat-menu-item routerLink="/medikamente">Medikamente</button>
+    <button mat-menu-item routerLink="/impressum">Impressum</button>
+  </mat-menu>
+</mat-toolbar>

@@ -1,0 +1,10 @@
+
+<div *ngIf="visible" class="overlay">
+  <div class="box">
+    <h2>🔔 Erinnerung</h2>
+    <p>{{ text }}</p>
+    <div class="button-gruppe">
+      <button mat-raised-button color="warn" (click)="stop()">Alarm stoppen</button>
+    </div>
+  </div>
+</div>

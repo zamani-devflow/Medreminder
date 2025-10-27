@@ -4,25 +4,35 @@
   </h1>
 
   <div class="uhr">
-    <mat-icon>schedule</mat-icon> {{ aktuelleUhrzeit }}
+  {{ aktuelleUhrzeit }}
   </div>
 
-  <p>Diese App hilft Ihnen, Ihre Medikamente zuverlässig und einfach zu verwalten.</p>
 
+  <p>Diese App hilft Ihnen, Ihre Medikamente zuverlässig und einfach zu verwalten.</p>
+  <img src="assets/dr1.png"alt="hospital" class="hospital" />
   <!-- 🔘 Navigation -->
+   
   <div class="button-gruppe">
     <button mat-raised-button color="primary" routerLink="/medikamente">
       <mat-icon>list</mat-icon> Medikamente anzeigen
     </button>
 
-    <button mat-raised-button color="accent" routerLink="/medikamenten-liste">
+    <button mat-raised-button color="accent" (click)="startErinnerung()">
       <mat-icon>notifications</mat-icon> Erinnerungssystem starten
+    </button>
+
+    <button mat-button color="warn" (click)="testAlarm()">
+      <mat-icon>campaign</mat-icon> Testalarm auslösen
     </button>
   </div>
 
   <p *ngIf="!medikamentenVorhanden" class="hinweis">
     Bitte fügen Sie zuerst ein Medikament hinzu.
   </p>
+  
+  
+  
+
 
   <!-- Vorschau der Medikamente -->
   <div *ngIf="medikamentenVorhanden" class="medikament-vorschau">
@@ -38,4 +48,10 @@
       </mat-card-content>
     </mat-card>
   </div>
+
+  <!-- 🔔 Overlay für Erinnerung -->
+  <app-alarm-overlay (stopped)="onOverlayStopped()"></app-alarm-overlay>
+  <div *ngIf="nachricht" class="nutzer-nachricht">
+  {{ nachricht }}
+</div>
 </div>
