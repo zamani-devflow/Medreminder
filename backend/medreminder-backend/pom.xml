@@ -113,24 +113,27 @@
                     </excludes>
                 </configuration>
             </plugin>
-
             <plugin>
-                <groupId>org.flywaydb</groupId>
-                <artifactId>flyway-maven-plugin</artifactId>
-                <version>${flyway.maven.plugin.version}</version>
-                <configuration>
-                    <url>jdbc:postgresql://localhost:5432/medreminder</url>
-                    <user>med_user</user>
-                    <password>med_password</password>
-                </configuration>
-                <dependencies>
-                    <dependency>
-                        <groupId>org.postgresql</groupId>
-                        <artifactId>postgresql</artifactId>
-                        <version>${postgresql.driver.version}</version>
-                    </dependency>
-                </dependencies>
-            </plugin>
+  <groupId>org.flywaydb</groupId>
+  <artifactId>flyway-maven-plugin</artifactId>
+  <version>11.7.2</version>
+  <configuration>
+    <url>jdbc:postgresql://localhost:5432/medreminder</url>
+    <user>med_user</user>
+    <password>med_password</password>
+    <driver>org.postgresql.Driver</driver>
+  </configuration>
+  <dependencies>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.6.0</version>
+    </dependency>
+  </dependencies>
+</plugin>
+
+
+            
         </plugins>
     </build>
 </project>
