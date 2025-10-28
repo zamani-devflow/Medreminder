@@ -1,0 +1,1 @@
+﻿{"id":12,"medikamentName":"NeuesMedikament1-1 aktualisiert","dosierung":"20mg","einnahmezeit":"2025-10-20T09:00:00","eingenommen":true,"erstelltAm":"2025-10-28T08:37:42.11112","aktualisiertAm":"2025-10-28T08:45:08.306568"}

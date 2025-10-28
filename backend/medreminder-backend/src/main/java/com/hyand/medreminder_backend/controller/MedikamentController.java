@@ -41,4 +41,27 @@ public class MedikamentController {
             medikamentRepository.deleteById(id);
         }
     }
+    @PutMapping("/{id}")
+public ResponseEntity<Medikament> updateById(@PathVariable Long id, @RequestBody Medikament medikament) {
+    return medikamentRepository.findById(id).map(existing -> {
+        if (medikament.getMedikamentName() != null) {
+            existing.setMedikamentName(medikament.getMedikamentName());
+        }
+        if (medikament.getDosierung() != null) {
+            existing.setDosierung(medikament.getDosierung());
+        }
+        if (medikament.getEinnahmezeit() != null) {
+            existing.setEinnahmezeit(medikament.getEinnahmezeit());
+        }
+        if (medikament.getEingenommen() != null) {
+            existing.setEingenommen(medikament.getEingenommen());
+        }
+        // aktualisiertAm wird durch @PreUpdate in der Entity gesetzt, aber zur Sicherheit:
+        existing.setAktualisiertAm(java.time.LocalDateTime.now());
+
+        Medikament saved = medikamentRepository.save(existing);
+        return ResponseEntity.ok(saved);
+    }).orElse(ResponseEntity.notFound().build());
+}
+
 }
