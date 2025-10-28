@@ -19,7 +19,8 @@
     <properties>
         <java.version>17</java.version>
         <maven.compiler.plugin.version>3.10.1</maven.compiler.plugin.version>
-        <flyway.maven.plugin.version>11.7.2</flyway.maven.plugin.version>
+        <flyway.version>11.12.0</flyway.version>
+        <flyway.maven.plugin.version>11.12.0</flyway.maven.plugin.version>
         <postgresql.driver.version>42.6.0</postgresql.driver.version>
     </properties>
 
@@ -40,16 +41,20 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
+            <version>${flyway.version}</version>
         </dependency>
+
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
             <version>${postgresql.driver.version}</version>
+            <scope>runtime</scope>
         </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -113,29 +118,29 @@
                     </excludes>
                 </configuration>
             </plugin>
-         <plugin>
-  <groupId>org.flywaydb</groupId>
-  <artifactId>flyway-maven-plugin</artifactId>
-  <version>11.7.2</version>
-  <configuration>
-    <url>jdbc:postgresql://localhost:5432/medreminder</url>
-    <user>med_user</user>
-    <password>med_password</password>
-    <driver>org.postgresql.Driver</driver>
-    <locations>
-      <location>classpath:db/migration</location>
-    </locations>
-  </configuration>
-  <dependencies>
-    <dependency>
-      <groupId>org.postgresql</groupId>
-      <artifactId>postgresql</artifactId>
-      <version>42.6.0</version>
-    </dependency>
-  </dependencies>
-</plugin>
 
-            
+            <plugin>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-maven-plugin</artifactId>
+                <version>${flyway.maven.plugin.version}</version>
+                <configuration>
+                    <url>jdbc:postgresql://localhost:5432/medreminder</url>
+                    <user>med_user</user>
+                    <password>med_password</password>
+                    <driver>org.postgresql.Driver</driver>
+                    <locations>
+                        <location>classpath:db/migration</location>
+                    </locations>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.postgresql</groupId>
+                        <artifactId>postgresql</artifactId>
+                        <version>${postgresql.driver.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+
         </plugins>
     </build>
 </project>

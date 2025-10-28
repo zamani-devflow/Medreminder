@@ -6,5 +6,4 @@ CREATE TABLE einnahme_protokoll (
   status VARCHAR(50) NOT NULL,
   notiz TEXT,
   erstellt_am TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-  
 );
