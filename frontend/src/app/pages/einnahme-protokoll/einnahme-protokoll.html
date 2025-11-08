@@ -1,16 +1,23 @@
 <h2>Einnahmeprotokoll</h2>
 
+<!-- CSV-Download-Button -->
+<button (click)="downloadCsv()" class="btn btn-success" style="margin-bottom: 1rem;">
+  <mat-icon>download</mat-icon> CSV herunterladen
+</button>
+
+<!-- Leere Liste -->
 <div *ngIf="medikamente.length === 0">
   <p>Keine Einträge vorhanden.</p>
 </div>
 
+<!-- Medikamentenliste -->
 <div *ngFor="let medi of medikamente">
-  <p>
-    <strong>{{ medi.name }}</strong> – {{ medi.dosierung }}  
-    <br>
-    Uhrzeiten: {{ medi.uhrzeiten.join(', ') }}  
-    <br>
-    Zeitraum: {{ medi.startdatum }} bis {{ medi.enddatum }}
-  </p>
-  <hr>
+  <mat-card style="margin-bottom: 1rem;">
+    <mat-card-title>{{ medi.name }} – {{ medi.dosierung }}</mat-card-title>
+    <mat-card-content>
+      <p>Uhrzeiten: {{ medi.uhrzeiten.join(', ') }}</p>
+      <p>Zeitraum: {{ medi.startdatum }} bis {{ medi.enddatum }}</p>
+      <p *ngIf="medi.notizen">Notizen: {{ medi.notizen }}</p>
+    </mat-card-content>
+  </mat-card>
 </div>

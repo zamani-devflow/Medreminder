@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -14,22 +14,42 @@ export class AlarmOverlayComponent {
   text = 'Zeit für dein Medikament!';
   private audio?: HTMLAudioElement;
 
-  @Output() stopped = new EventEmitter<void>(); // 🔔 Event wird definiert
+  @Output() stopped = new EventEmitter<void>();
 
-  open(audioSrc: string, text?: string) {
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  // 🔔 Alarm starten
+  open(audioSrc: string, text?: string): void {
+    console.log('🔔 open() wurde aufgerufen');
     this.text = text ?? this.text;
     this.visible = true;
-    this.audio = new Audio(audioSrc);
-    this.audio.loop = true;
-    this.audio.play().catch(err => console.error('Audio-Fehler:', err));
-  }
+    this.cdr.detectChanges();
 
-  stop() {
+    // ⏹️ Vorherige Audio-Instanz stoppen
     if (this.audio) {
+      console.log('⏹️ Vorherige Audio-Instanz wird gestoppt');
       this.audio.pause();
       this.audio.currentTime = 0;
+      this.audio = undefined;
+    }
+
+    this.audio = new Audio(audioSrc);
+    this.audio.loop = true;
+    this.audio.play()
+      .then(() => console.log('▶️ Audio gestartet'))
+      .catch(err => console.error('❌ Audio-Fehler:', err));
+  }
+
+  // 🛑 Alarm stoppen
+  stop(): void {
+    console.log('🛑 stop() wurde aufgerufen');
+    if (this.audio) {
+      console.log('⏹️ Audio gestoppt');
+      this.audio.pause();
+      this.audio.currentTime = 0;
+      this.audio = undefined;
     }
     this.visible = false;
-    this.stopped.emit(); // 🔔 Event wird ausgelöst
+    this.stopped.emit();
   }
 }

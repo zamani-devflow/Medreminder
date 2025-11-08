@@ -78,23 +78,26 @@ p {
 .hinweis {
   color: $error-color;
   font-weight: 500;
-  margin-top: 40px;
+  margin-top: 60px;
 }
 
 // Medikament-Vorschau
 .medikament-vorschau {
   margin-top: 32px;
+  padding:10px;
 
   mat-card {
     margin-bottom: 16px;
     border-radius: $card-radius;
-    background-color: $background-color;
+    background-color: rgb(249, 249, 249);
     color: $text-color;
+    padding: 50px;
+   
   }
 
   mat-card-title {
     display: flex;
-    align-items: center;
+    align-items:baseline;
     gap: 8px;
     font-weight: 600;
     color: $primary-color;
@@ -105,7 +108,7 @@ p {
 .nutzer-nachricht {
   margin-top: 40px;
   padding: 12px;
-  background-color: #e8f5e9;
+  background-color: #fff5f5;
   border-left: 6px solid $accent-color;
   font-size: 1.1em;
   color: $success-color;
@@ -130,4 +133,5 @@ p {
   object-fit: contain;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
 

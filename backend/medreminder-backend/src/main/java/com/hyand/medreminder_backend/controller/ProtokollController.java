@@ -6,6 +6,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
@@ -15,6 +16,7 @@ import com.hyand.medreminder_backend.entity.Protokoll;
 import com.hyand.medreminder_backend.repository.ProtokollRepository;
 
 @RestController
+@RequestMapping("/api")
 public class ProtokollController {
 
     private final ProtokollRepository protokollRepository;
@@ -23,7 +25,7 @@ public class ProtokollController {
         this.protokollRepository = protokollRepository;
     }
 
-    @GetMapping("/api/protokoll/export")
+    @GetMapping("/protokoll/export")
     public ResponseEntity<Resource> exportProtokollCsv() throws IOException {
         List<Protokoll> protokolle = protokollRepository.findAll();
 

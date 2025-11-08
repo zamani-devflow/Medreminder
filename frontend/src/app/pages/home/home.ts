@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MedikamentSpeicherService, Medikament } from '../../services/medikament-speicher';
 import { AlarmOverlayComponent } from '../../components/alarm-overlay/alarm-overlay';
+import { ErinnerungsService } from '../../services/erinnerungs.service';
 
 @Component({
   selector: 'app-home',
@@ -22,25 +23,39 @@ import { AlarmOverlayComponent } from '../../components/alarm-overlay/alarm-over
 export class Home implements OnInit {
   medikamente: Medikament[] = [];
   aktuelleUhrzeit: string = '';
-  nachricht = ''; // 💬 Nachricht nach Alarm-Stopp oder Systemstart
+  nachricht = '';
 
   @ViewChild(AlarmOverlayComponent) overlay?: AlarmOverlayComponent;
 
-  constructor(private readonly speicher: MedikamentSpeicherService) {}
+  constructor(
+    private readonly speicher: MedikamentSpeicherService,
+    private readonly erinnerung: ErinnerungsService
+  ) {}
 
   ngOnInit(): void {
-    // Uhrzeit aktualisieren
+    // ⏰ Uhrzeit anzeigen
     setInterval(() => {
       this.aktuelleUhrzeit = new Date().toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit'
       });
-    }, 1000);
 
-    // Medikamente laden
+      // 🔔 Erinnerung prüfen
+      const faellige = this.speicher.pruefeErinnerung();
+      for (const med of faellige) {
+        this.overlay?.open('/assets/audio/alarm.mp3', `🔔 ${med.name} jetzt einnehmen`);
+      }
+    }, 60000); // alle 60 Sekunden prüfen
+
+    // 💊 Medikamente laden
     this.speicher.medikamente$.subscribe(liste => {
       this.medikamente = liste;
+    });
+
+    // 📢 Erinnerungssystem abonnieren (optional)
+    this.erinnerung.alarm$.subscribe(alarm => {
+      this.overlay?.open(alarm.audio, `🔔 Erinnerung: ${alarm.name} jetzt einnehmen`);
     });
   }
 
@@ -48,26 +63,27 @@ export class Home implements OnInit {
     return this.medikamente.length > 0;
   }
 
-  // 🔔 Wird aufgerufen, wenn Overlay gestoppt wird
+  stopAlarm(): void {
+    this.overlay?.stop();
+  }
+
   onOverlayStopped(): void {
     this.nachricht = '🛑 Alarm wurde gestoppt. 💬 Bitte nehmen Sie Ihr Medikament in Ruhe.';
     setTimeout(() => {
       this.nachricht = '';
-    }, 10000); // Nachricht verschwindet nach 10 Sekunden
+    }, 10000);
   }
 
-  // 📢 Wird aufgerufen, wenn Erinnerungssystem gestartet wird
   startErinnerung(): void {
     console.log('🔔 Erinnerungssystem wurde gestartet');
     this.nachricht = '📢 Das Erinnerungssystem ist jetzt aktiv. Sie werden zuverlässig erinnert.';
+
+    this.erinnerung.start();
+
     setTimeout(() => {
       this.nachricht = '';
-    }, 8000); // Nachricht verschwindet nach 8 Sekunden
+    }, 8000);
   }
 
-  // 🚨 Testalarm auslösen
-  testAlarm(): void {
-    const audioUrl = 'assets/audio/alarm.mp3'; // Pfad zu deiner Alarm-Tondatei
-    this.overlay?.open(audioUrl, '🔔 Testalarm: Bitte nehmen Sie Ihr Medikament.');
-  }
+  
 }

@@ -32,4 +32,20 @@ export class MedikamentSpeicherService {
   leeren() {
     this.medikamentListe.next([]);
   }
+
+  // ✅ NEU: Medikamente prüfen, die jetzt fällig sind
+  pruefeErinnerung(): Medikament[] {
+    const jetzt = new Date();
+    const aktuelleZeit = jetzt.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    const alle = this.medikamentListe.getValue();
+    const faellige = alle.filter(medikament =>
+      medikament.uhrzeiten.includes(aktuelleZeit)
+    );
+
+    return faellige;
+  }
 }
