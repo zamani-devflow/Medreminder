@@ -11,8 +11,6 @@ $card-radius: 42px;
 
 // Container für die Startseite
 .home-container {
-  max-width: 1200px;
-  margin: 10px auto;
   padding: 94px;
   background-color: rgb(175, 241, 252);
   border-radius: $card-radius;
@@ -21,7 +19,6 @@ $card-radius: 42px;
   text-align: center;
 
   @media (max-width: 768px) {
-    margin: 20px;
     padding: 16px;
   }
 }

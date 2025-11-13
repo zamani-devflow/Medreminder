@@ -12,42 +12,53 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 import java.io.IOException;
-import com.hyand.medreminder_backend.entity.Protokoll;
-import com.hyand.medreminder_backend.repository.ProtokollRepository;
+import com.hyand.medreminder_backend.entity.EinnahmeProtokoll;
+import com.hyand.medreminder_backend.repository.EinnahmeProtokollRepository;
 
 @RestController
 @RequestMapping("/api")
 public class ProtokollController {
 
-    private final ProtokollRepository protokollRepository;
+    private final EinnahmeProtokollRepository einnahmeProtokollRepository;
 
-    public ProtokollController(ProtokollRepository protokollRepository) {
-        this.protokollRepository = protokollRepository;
+    public ProtokollController(EinnahmeProtokollRepository einnahmeProtokollRepository) {
+        this.einnahmeProtokollRepository = einnahmeProtokollRepository;
     }
 
     @GetMapping("/protokoll/export")
     public ResponseEntity<Resource> exportProtokollCsv() throws IOException {
-        List<Protokoll> protokolle = protokollRepository.findAll();
+        List<EinnahmeProtokoll> protokolle = einnahmeProtokollRepository.findAll();
 
         StringBuilder csvBuilder = new StringBuilder();
-        csvBuilder.append("ID,Medikament,Eingenommen,Einnahmezeit,ErstelltAm\n");
-        for (Protokoll p : protokolle) {
+        csvBuilder.append("ID,Medikament,Status,Zeitpunkt,Notiz,ErstelltAm\n");
+        
+        for (EinnahmeProtokoll p : protokolle) {
             csvBuilder.append(p.getId()).append(",")
-                      .append(p.getMedikament().getMedikamentName()).append(",")
-                      .append(p.isEingenommen()).append(",")
-                      .append(p.getEinnahmezeit()).append(",")
+                      .append(escapeCsv(p.getMedikamentName())).append(",")
+                      .append(p.getStatus()).append(",")
+                      .append(p.getZeitpunkt()).append(",")
+                      .append(escapeCsv(p.getNotiz())).append(",")
                       .append(p.getErstelltAm()).append("\n");
         }
 
         byte[] csvBytes = csvBuilder.toString().getBytes(StandardCharsets.UTF_8);
         ByteArrayResource resource = new ByteArrayResource(csvBytes);
 
-        String filename = "protokoll_" + LocalDate.now() + ".csv";
+        String filename = "einnahme_protokoll_" + LocalDate.now() + ".csv";
 
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
             .contentType(MediaType.parseMediaType("text/csv"))
             .contentLength(csvBytes.length)
             .body(resource);
+    }
+
+    private String escapeCsv(String value) {
+        if (value == null) return "";
+        // Wenn Komma oder Zeilenumbruch, in Anführungszeichen setzen
+        if (value.contains(",") || value.contains("\n") || value.contains("\"")) {
+            return "\"" + value.replace("\"", "\"\"") + "\"";
+        }
+        return value;
     }
 }

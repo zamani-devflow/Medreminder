@@ -1,6 +1,7 @@
 package com.hyand.medreminder_backend.controller;
 
 import com.hyand.medreminder_backend.entity.EinnahmeProtokoll;
+import com.hyand.medreminder_backend.entity.Medikament;
 import com.hyand.medreminder_backend.service.EinnahmeProtokollService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -80,7 +81,9 @@ public ResponseEntity<?> save(@Valid @RequestBody EinnahmeProtokollDto dto) {
     }
 
     EinnahmeProtokoll e = new EinnahmeProtokoll();
-    e.setMedikamentId(dto.getMedikamentId());
+    Medikament medikament = new Medikament();
+    medikament.setId(dto.getMedikamentId());
+    e.setMedikament(medikament);
     e.setMedikamentName(dto.getMedikamentName());
     e.setNotiz(dto.getNotiz());
     e.setStatus(statusEnum);

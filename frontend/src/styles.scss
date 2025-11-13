@@ -47,7 +47,6 @@ html, body {
 
 /* Utility / Component styles */
 .app-card {
-
   border-radius: $card-radius;
   background: $background-color;
   color: $text-color;
@@ -60,4 +59,40 @@ html, body {
 
 .alert-error {
   color: $error-color;
+}
+.page-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+
+  @media (max-width: 768px) {
+    margin: 10px auto;
+    padding: 0 10px;
+  }
+}
+
+// HEADER ZENTRIERUNG FIX
+.header-toolbar {
+  max-width: 1200px;
+  margin: 0 auto !important;
+  border-radius: 12px;
+}
+// APP LAYOUT
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 0 20px;
+}
+
+// HEADER FIX FÜR KLEINE BILDSCHIRME
+.header-toolbar {
+  @media (max-width: 1200px) {
+    margin: 0 20px !important;
+    max-width: calc(100% - 40px);
+  }
 }

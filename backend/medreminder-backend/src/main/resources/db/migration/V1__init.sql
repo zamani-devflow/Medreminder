@@ -1,9 +1,0 @@
-CREATE TABLE medikament (
-  id BIGSERIAL PRIMARY KEY,
-  medikament_name VARCHAR(255) NOT NULL,
-  dosierung VARCHAR(100) NOT NULL,
-  einnahmezeit TIMESTAMP NOT NULL,
-  eingenommen BOOLEAN DEFAULT FALSE,
-  erstellt_am TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  aktualisiert_am TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);

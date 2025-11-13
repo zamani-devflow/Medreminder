@@ -1,7 +1,8 @@
+
 package com.hyand.medreminder_backend.repository;
 
-import com.hyand.medreminder_backend.entity.Protokoll;
+import com.hyand.medreminder_backend.entity.EinnahmeProtokoll;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ProtokollRepository extends JpaRepository<Protokoll, Long> {
+public interface ProtokollRepository extends JpaRepository<EinnahmeProtokoll, Long> {
 }

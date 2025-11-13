@@ -1,9 +1,12 @@
-<h2>Neues Medikament hinzufügen</h2>
-
-<mat-form-field appearance="outline">
-  <mat-label>Name</mat-label>
-  <input matInput [(ngModel)]="name" placeholder="Name" />
-</mat-form-field>
+<div class="page-container">
+  <div class="container">
+  <div class="form-container">
+    <h2>Neues Medikament hinzufügen</h2>
+    
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput [(ngModel)]="name" placeholder="Name" />
+    </mat-form-field>
 
 <mat-form-field appearance="outline">
   <mat-label>Dosierung</mat-label>
@@ -53,3 +56,6 @@
 <button mat-raised-button color="primary" (click)="medikamentSpeichern()">
   Speichern
 </button>
+  </div>
+</div>
+</div>

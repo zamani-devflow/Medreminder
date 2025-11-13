@@ -1,22 +1,20 @@
 :host {
-  max-width: 1335px;
-  margin-left: 400px;
-  margin-top: 10px;
-  border-radius: 12px;
   display: block;
-  padding: 24px;
-  background-color: rgb(175, 241, 252);
-  font-family: 'Roboto', sans-serif;
-  text-align: center;
 }
+.container {
+  background-color: rgb(175, 241, 252);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(150, 150, 150, 0.08);
 
 .form-container {
   max-width: 700px;
   margin: 0 auto;
-  padding: 24px;
-  background-color: rgb(255, 255, 255);
+  padding: 30px;
+  background-color: rgb(175, 241, 252);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 10px 10px 14px 8px rgba(0, 0, 0, 0.09);
+  text-align: center;
 }
 
 h2 {
@@ -65,4 +63,5 @@ textarea {
   button {
     width: 100%;
   }
+}
 }

@@ -7,7 +7,7 @@ $hover-color: #e3f2fd;
 $menu-radius: 8px;
 
 .header-toolbar {
-  max-width: 1380px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -20,11 +20,9 @@ $menu-radius: 8px;
   font-family: 'Roboto', sans-serif;
   border-radius: 20px;
 
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    align-items: flex-start;
-    height: auto;
-    padding: 16px;
+  @media (max-width: 768px) {
+    padding: 0 16px;
+    border-radius: 8px;
   }
 }
 

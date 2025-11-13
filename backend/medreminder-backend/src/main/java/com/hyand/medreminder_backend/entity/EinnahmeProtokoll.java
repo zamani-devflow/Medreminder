@@ -2,7 +2,6 @@ package com.hyand.medreminder_backend.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import com.hyand.medreminder_backend.entity.Status;
 
 @Entity
 @Table(name = "einnahme_protokoll")
@@ -12,8 +11,9 @@ public class EinnahmeProtokoll {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "medikament_id")
-    private Long medikamentId;
+    @ManyToOne
+    @JoinColumn(name = "medikament_id")
+    private Medikament medikament;
 
     @Column(name = "medikament_name")
     private String medikamentName;
@@ -25,7 +25,7 @@ public class EinnahmeProtokoll {
     @Column(name = "status", nullable = false)
     private Status status;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "notiz", columnDefinition = "TEXT")
     private String notiz;
 
     @Column(name = "erstellt_am")
@@ -34,55 +34,28 @@ public class EinnahmeProtokoll {
     @PrePersist
     protected void onCreate() {
         this.erstelltAm = LocalDateTime.now();
+        if (this.medikamentName == null && this.medikament != null) {
+            this.medikamentName = this.medikament.getMedikamentName();
+        }
     }
 
-    // Getter und Setter
-
-    public Long getId() {
-        return id;
+    // Getter und Setter...
+    public Long getId() { return id; }
+    public Medikament getMedikament() { return medikament; }
+    public void setMedikament(Medikament medikament) { 
+        this.medikament = medikament;
+        if (medikament != null && this.medikamentName == null) {
+            this.medikamentName = medikament.getMedikamentName();
+        }
     }
-
-    public Long getMedikamentId() {
-        return medikamentId;
-    }
-
-    public void setMedikamentId(Long medikamentId) {
-        this.medikamentId = medikamentId;
-    }
-
-    public String getMedikamentName() {
-        return medikamentName;
-    }
-
-    public void setMedikamentName(String medikamentName) {
-        this.medikamentName = medikamentName;
-    }
-
-    public LocalDateTime getZeitpunkt() {
-        return zeitpunkt;
-    }
-
-    public void setZeitpunkt(LocalDateTime zeitpunkt) {
-        this.zeitpunkt = zeitpunkt;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
-    public String getNotiz() {
-        return notiz;
-    }
-
-    public void setNotiz(String notiz) {
-        this.notiz = notiz;
-    }
-
-    public LocalDateTime getErstelltAm() {
-        return erstelltAm;
-    }
+    public String getMedikamentName() { return medikamentName; }
+    public void setMedikamentName(String medikamentName) { this.medikamentName = medikamentName; }
+    public LocalDateTime getZeitpunkt() { return zeitpunkt; }
+    public void setZeitpunkt(LocalDateTime zeitpunkt) { this.zeitpunkt = zeitpunkt; }
+    public Status getStatus() { return status; }
+    public void setStatus(Status status) { this.status = status; }
+    public String getNotiz() { return notiz; }
+    public void setNotiz(String notiz) { this.notiz = notiz; }
+    public LocalDateTime getErstelltAm() { return erstelltAm; }
+    public void setErstelltAm(LocalDateTime erstelltAm) { this.erstelltAm = erstelltAm; }
 }

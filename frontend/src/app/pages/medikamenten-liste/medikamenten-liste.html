@@ -1,38 +1,48 @@
+<div class="page-container">
 <div class="container">
-<h2>Gespeicherte Medikamente</h2>
+  <h2>Gespeicherte Medikamente</h2>
 
-<!-- Leerer Zustand -->
-<div *ngIf="medikamente.length === 0">
-  <h3>Keine Medikamente gespeichert.</h3>
+  <!-- Leerer Zustand -->
+  <div *ngIf="medikamente.length === 0">
+    <h3>Keine Medikamente gespeichert.</h3>
+  </div>
+
+  <!-- Medikamentenliste -->
+  <ul class="medikamenten-liste" *ngIf="medikamente.length > 0">
+    <li *ngFor="let medi of medikamente; let i = index">
+      <mat-card class="medikament-card">
+        <mat-card-title>
+          <div class="title-content">
+            <mat-icon>medication</mat-icon> 
+            {{ medi.name }}
+          </div>
+          <button mat-icon-button class="delete-btn" (click)="entfernen(i)" aria-label="Medikament löschen">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-title>
+        
+        <mat-card-content>
+          <p><strong>Dosierung:</strong> <span>{{ medi.dosierung }}</span></p>
+          <p><strong>Uhrzeiten:</strong> <span>{{ medi.uhrzeiten.join(', ') }}</span></p>
+          <p><strong>Häufigkeit:</strong> <span>{{ medi.haeufigkeit }}</span></p>
+          <p><strong>Zeitraum:</strong> <span>{{ medi.startdatum }} – {{ medi.enddatum }}</span></p>
+          
+          <!-- Verbesserte Notizen-Anzeige -->
+          <!--<p class="notizen-item" *ngIf="medi.notizen">
+            <strong>Notizen:</strong> 
+            <span class="notizen-content">{{ medi.notizen }}</span>
+          </p>-->
+        </mat-card-content>
+      </mat-card>
+    </li>
+
+    <!-- Zentrierter Button -->
+    <li class="loeschen-button">
+      <button mat-raised-button color="warn" (click)="leeren()">
+        <mat-icon>delete_sweep</mat-icon>
+        Alle löschen
+      </button>
+    </li>
+  </ul>
 </div>
-
-<!-- Medikamentenliste -->
-<ul class="medikamenten-liste" *ngIf="medikamente.length > 0">
-  <li *ngFor="let medi of medikamente; let i = index">
-    <mat-card class="medikament-card">
-      <mat-card-title>
-        <mat-icon>medication</mat-icon> {{ medi.name }}
-      </mat-card-title>
-      <mat-card-content>
-        <p><strong>Dosierung:</strong> {{ medi.dosierung }}</p>
-        <p><strong>Uhrzeiten:</strong> {{ medi.uhrzeiten.join(', ') }}</p>
-        <p><strong>Häufigkeit:</strong> {{ medi.haeufigkeit }}</p>
-        <p><strong>Zeitraum:</strong> {{ medi.startdatum }} – {{ medi.enddatum }}</p>
-        <p><strong>Notizen:</strong> {{ medi.notizen }}</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-icon-button color="warn" (click)="entfernen(i)" aria-label="Medikament löschen">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </mat-card-actions>
-    </mat-card>
-  </li>
-
-  <!-- Zentrierter Button -->
-  <li class="loeschen-button">
-    <button mat-raised-button color="primary" (click)="leeren()">
-      Alle löschen
-    </button>
-  </li>
-</ul>
 </div>
